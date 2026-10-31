@@ -3,8 +3,7 @@
 import type { ICharacter } from "#server/api/characters";
 import CharacterCard from "./CharacterCard.vue";
 
-const { data: marvelCharacters, status } = await useFetch('/api/characters');
-console.log('status', status);
+const { data: marvelCharacters } = await useFetch('/api/characters');
 
 const searchPhrase = ref('');
 
