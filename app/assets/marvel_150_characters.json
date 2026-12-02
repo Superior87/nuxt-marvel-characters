@@ -2279,5 +2279,96 @@
       "Superhuman strength"
     ],
     "alignment": "Neutral"
+  },
+  {
+    "id": "7f3a2c91-6b4d-4e8a-9c2f-1d5e8a7b3c01",
+    "name": "Mister Fantastic",
+    "alterEgo": [
+      "Reed Richards"
+    ],
+    "species": "Human (cosmically mutated)",
+    "teamAffiliations": [
+      "Fantastic Four",
+      "Future Foundation",
+      "Illuminati"
+    ],
+    "abilities": [
+      "Genius-level intellect",
+      "Extreme bodily elasticity and malleability",
+      "Ability to stretch, reshape, flatten, and elongate his body",
+      "Resistance to physical injury",
+      "Advanced scientific and engineering expertise"
+    ],
+    "alignment": "Lawful Good"
+  },
+  {
+    "id": "2a8e5d73-9c1f-4b6a-8d3e-7f2c5a9b4e02",
+    "name": "Invisible Woman",
+    "alterEgo": [
+      "Susan Storm Richards",
+      "Sue Storm"
+    ],
+    "species": "Human (cosmically mutated)",
+    "teamAffiliations": [
+      "Fantastic Four",
+      "Future Foundation",
+      "Avengers"
+    ],
+    "abilities": [
+      "Invisibility",
+      "Ability to render other people and objects invisible",
+      "Invisible force-field generation",
+      "Force-field shaping into shields, platforms, and constructs",
+      "Force-field projection and manipulation"
+    ],
+    "alignment": "Lawful Good"
+  },
+  {
+    "id": "9c4b1e82-3f7a-4d5c-8b6e-2a9f5c1d4e03",
+    "name": "Human Torch",
+    "alterEgo": [
+      "Johnny Storm",
+      "Jonathan Lowell Spencer Storm"
+    ],
+    "species": "Human (cosmically mutated)",
+    "teamAffiliations": [
+      "Fantastic Four",
+      "Avengers",
+      "Future Foundation"
+    ],
+    "abilities": [
+      "Pyrokinesis",
+      "Full-body flame transformation",
+      "Flight",
+      "Heat and fire generation",
+      "Fire and extreme-heat immunity",
+      "Thermal energy absorption and projection",
+      "Nova flame: extremely high-temperature flame generation"
+    ],
+    "alignment": "Lawful Good"
+  },
+  {
+    "id": "5d8a2f6c-1b9e-4a7d-8c3f-6e2b9a5d4f04",
+    "name": "The Thing",
+    "alterEgo": [
+      "Benjamin Jacob Grimm",
+      "Ben Grimm"
+    ],
+    "species": "Human (cosmically mutated)",
+    "teamAffiliations": [
+      "Fantastic Four",
+      "Future Foundation",
+      "Avengers",
+      "West Coast Avengers"
+    ],
+    "abilities": [
+      "Superhuman strength",
+      "Superhuman durability",
+      "Enhanced stamina and endurance",
+      "Rock-like body providing exceptional protection",
+      "Skilled hand-to-hand combatant",
+      "Experienced military pilot"
+    ],
+    "alignment": "Lawful Good"
   }
 ]
