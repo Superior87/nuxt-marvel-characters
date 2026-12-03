@@ -2,7 +2,22 @@
 import type { ICharacter } from "#server/api/characters";
 import type { CSSProperties } from "vue";
 
-const { character } = defineProps<{ character: ICharacter }>();
+const { character, selected = false } = defineProps<{
+  character: ICharacter;
+  selected?: boolean
+}>();
+const emit = defineEmits<{ 'update:selected': [selected: boolean] }>();
+
+function toggleSelection() {
+  emit('update:selected', !selected);
+}
+
+function handleKeydown(event: KeyboardEvent) {
+  if (event.key === 'Enter' || event.key === ' ') {
+    event.preventDefault();
+    toggleSelection();
+  }
+}
 
 const styles = computed(() => {
   const stylesObj: CSSProperties = {
@@ -35,11 +50,25 @@ const styles = computed(() => {
 
 <template>
   <v-card
-    :title="character.name"
-    :subtitle="character.alterEgo.join(', ')"
-    class="h-100"
+    class="h-100 cursor-pointer"
+    :class="{ 'character-card--selected': selected }"
     :style="styles"
+    role="checkbox"
+    :aria-checked="selected"
+    :aria-label="`${character.name}, ${selected ? 'selected' : 'not selected'}`"
+    tabindex="0"
+    @click="toggleSelection"
+    @keydown="handleKeydown"
   >
+    <v-icon
+      v-if="selected"
+      class="selected-icon"
+      icon="mdi-check-circle"
+      color="primary"
+      aria-hidden="true"
+    />
+    <v-card-title class="pr-10">{{ character.name }}</v-card-title>
+    <v-card-subtitle>{{ character.alterEgo.join(', ') }}</v-card-subtitle>
     <div class="d-flex flex-column mb-2">
       <div class="attr-label">
         Alignment
@@ -98,6 +127,17 @@ const styles = computed(() => {
   font-size: 14px;
   text-transform: uppercase;
   font-weight: bold;
+}
+
+.selected-icon {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+}
+
+.character-card--selected {
+  background-color: rgba(var(--v-theme-primary), 0.08);
 }
 
 .dot-separator {

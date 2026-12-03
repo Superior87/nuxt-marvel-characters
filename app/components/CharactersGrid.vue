@@ -8,6 +8,8 @@ const { data: marvelCharacters } = await useFetch('/api/characters');
 
 const searchPhrase = ref('');
 const debouncedSearchPhrase = ref('');
+const selectedCharacterIds = ref(new Set<ICharacter['id']>());
+const selectedCharactersCount = computed(() => selectedCharacterIds.value.size);
 
 const updateDebouncedSearchPhrase = debounce((value: string) => {
   debouncedSearchPhrase.value = value;
@@ -34,11 +36,22 @@ function containsSearchPhrase(character: ICharacter) {
     }
   });
 }
+
+function toggleCharacterSelection(characterId: ICharacter['id'], selected: boolean) {
+  if (selected) {
+    selectedCharacterIds.value.add(characterId);
+  } else {
+    selectedCharacterIds.value.delete(characterId);
+  }
+}
 </script>
 
 <template>
   <div>
     Found {{ charactersList.length }} characters
+  </div>
+  <div class="mb-2" role="status" aria-live="polite">
+    {{ selectedCharactersCount }} characters selected
   </div>
   <div>
     <v-text-field
@@ -47,6 +60,9 @@ function containsSearchPhrase(character: ICharacter) {
       prepend-inner-icon="mdi-magnify"
       @click:clear="searchPhrase = ''"
     />
+    <div v-if="charactersList.length === 0" class="mt-5 text-medium-emphasis" role="status">
+      No characters found. Try adjusting your search.
+    </div>
     <TransitionGroup
       tag="div"
       name="card-grid"
@@ -58,7 +74,11 @@ function containsSearchPhrase(character: ICharacter) {
         cols="6"
         lg="4"
       >
-        <CharacterCard :character="character"/>
+        <CharacterCard
+          :character="character"
+          :selected="selectedCharacterIds.has(character.id)"
+          @update:selected="toggleCharacterSelection(character.id, $event)"
+        />
       </v-col>
     </TransitionGroup>
 
