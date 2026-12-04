@@ -1,6 +1,6 @@
 <template>
   <v-container class="fill-height d-flex flex-column text-center">
-    <v-icon icon="mdi-home" size="64" class="align-self-center"></v-icon>
+    <v-icon icon="mdi-home" size="64" class="align-self-center"/>
 
     <div class="mt-3">My Application's Home Page</div>
 

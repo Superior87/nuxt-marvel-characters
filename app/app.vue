@@ -4,7 +4,7 @@
     <v-app-bar color="primary" height="48">
       <!-- Title of the application with adjusted margin and font size -->
       <v-app-bar-title class="text-title-large ms-3">
-        <v-icon icon="mdi-apps"></v-icon>
+        <v-icon icon="mdi-apps"/>
 
         <span class="ms-1">My Application</span>
         <span class="ms-1">{{ drawer }}</span>
@@ -16,22 +16,22 @@
       <v-list>
         <!-- Menu items in the drawer with icons -->
         <v-list-item
-            @click="navigateTo('/')"
-            title="Home"
-            prepend-icon="mdi-home"
-        ></v-list-item>
+          title="Home"
+          prepend-icon="mdi-home"
+          @click="navigateTo('/')"
+        />
 
         <v-list-item
-            @click="navigateTo('/products')"
-            title="Products"
-            prepend-icon="mdi-cube-outline"
-        ></v-list-item>
+          title="Products"
+          prepend-icon="mdi-cube-outline"
+          @click="navigateTo('/products')"
+        />
 
         <v-list-item
-            @click="navigateTo('/contact')"
-            title="Contact"
-            prepend-icon="mdi-email"
-        ></v-list-item>
+          title="Contact"
+          prepend-icon="mdi-email"
+          @click="navigateTo('/contact')"
+        />
       </v-list>
     </v-navigation-drawer>
 
