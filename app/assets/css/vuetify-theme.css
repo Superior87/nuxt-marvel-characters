@@ -1,0 +1,5 @@
+@layer vuetify-utilities.theme-base {
+  :root {
+    --v-theme-primary: 24, 103, 192;
+  }
+}

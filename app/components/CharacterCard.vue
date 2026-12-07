@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import type { ICharacter } from "#server/api/characters";
 import type { CSSProperties } from "vue";
 
 const { character, selected = false } = defineProps<{
