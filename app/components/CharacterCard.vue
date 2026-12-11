@@ -66,7 +66,7 @@ const styles = computed(() => {
       color="primary"
       aria-hidden="true"
     />
-    <v-card-title class="pr-10">{{ character.name }}</v-card-title>
+    <v-card-title>{{ character.name }}</v-card-title>
     <v-card-subtitle>{{ character.alterEgo.join(', ') }}</v-card-subtitle>
     <div class="d-flex flex-column mb-2">
       <div class="attr-label">

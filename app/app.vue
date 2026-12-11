@@ -6,8 +6,7 @@
       <v-app-bar-title class="text-title-large ms-3">
         <v-icon icon="mdi-apps"/>
 
-        <span class="ms-1">My Application</span>
-        <span class="ms-1">{{ drawer }}</span>
+        <span class="ms-1">Marvel Characters</span>
       </v-app-bar-title>
     </v-app-bar>
 
