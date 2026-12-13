@@ -34,11 +34,9 @@ watch(searchPhrase, (value) => {
   updateDebouncedSearchPhrase(value);
 });
 
-const searchPhraseLowerCase = computed(() => debouncedSearchPhrase.value.toLowerCase());
-
 const charactersList = computed(() => {
   return (marvelCharacters.value as ICharacter[] ?? [])
-    .filter(containsSearchPhrase)
+    .filter((character) => matchesSearchPhrase(character, debouncedSearchPhrase.value))
     .sort((a, b) => a.name.localeCompare(b.name));
 });
 
@@ -59,11 +57,6 @@ watch(currentPage, (page, previousPage) => {
   if (page !== previousPage) void updateUrl({ page }, 'push');
 });
 
-function parsePage(value: unknown) {
-  const page = Number(value);
-  return Number.isInteger(page) && page > 0 ? page : 1;
-}
-
 function updateUrl(state: { page: number; search?: string }, method: 'push' | 'replace') {
   const query = { ...route.query };
   if (state.page === 1) delete query.page;
@@ -73,26 +66,6 @@ function updateUrl(state: { page: number; search?: string }, method: 'push' | 'r
     else delete query.search;
   }
   return router[method]({ query });
-}
-
-function scrollToTop() {
-  window.scrollTo({
-    left: 0,
-    top: 0,
-    behavior: "smooth",
-  });
-}
-
-function containsSearchPhrase(character: ICharacter) {
-  return Object.values(character).some((val) => {
-    if (val instanceof Array) {
-      return val.join(' ').toLowerCase().includes(searchPhraseLowerCase.value);
-    } else if (typeof val === 'string') {
-      return val.toLowerCase().includes(searchPhraseLowerCase.value);
-    } else {
-      return false;
-    }
-  });
 }
 
 function toggleCharacterSelection(characterId: ICharacter['id'], selected: boolean) {
@@ -169,20 +142,23 @@ function toggleCharacterSelection(characterId: ICharacter['id'], selected: boole
   </div>
 </template>
 
-<style scoped>
-.card-grid-enter-active,
-.card-grid-leave-active,
-.card-grid-move {
-  transition: opacity 0.3s ease, transform 0.3s ease;
-}
+<style scoped lang="css">
+/* NOTE: styles below are used by Transition component from Vuetify */
+.card-grid {
+  &-enter-active,
+  &-leave-active,
+  &-move {
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
 
-.card-grid-enter-from {
-  opacity: 0;
-  transform: translateY(12px) scale(0.97);
-}
+  &-enter-from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
 
-.card-grid-leave-to {
-  opacity: 0;
-  transform: translateY(-8px) scale(0.97);
+  &-leave-to {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.97);
+  }
 }
 </style>
