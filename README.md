@@ -72,4 +72,14 @@ yarn preview
 bun run preview
 ```
 
+## Character database
+
+The PostgreSQL import script creates a `character` table matching `ICharacter` in `shared/types/character.ts` and imports the data from `app/assets/marvel_150_characters.json`. With PostgreSQL running and the target database already created, run it from the project root using `psql`:
+
+```bash
+psql -d marvel_characters -f import_characters.sql
+```
+
+The `alter_ego`, `team_affiliations`, and `abilities` columns use `JSONB` and preserve array order. Missing or JSON-null fields are stored as SQL `NULL`. Re-running the script updates existing rows by `id`. The script uses psql's `\\copy` command to read the source file, so it must be run with `psql` from the project root. If you previously imported into a `characters` table, this script does not migrate or remove that table; it creates and updates `character` separately.
+
 Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
