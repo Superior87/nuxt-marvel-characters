@@ -1,17 +1,20 @@
 <script setup lang="ts">
 import type { CSSProperties } from "vue";
 
-const { character, selected = false } = defineProps<{
+const { character, selected = false, selectable = true } = defineProps<{
   character: ICharacter;
-  selected?: boolean
+  selected?: boolean;
+  selectable?: boolean;
 }>();
 const emit = defineEmits<{ 'update:selected': [selected: boolean] }>();
 
 function toggleSelection() {
+  if (!selectable) return;
   emit('update:selected', !selected);
 }
 
 function handleKeydown(event: KeyboardEvent) {
+  if (!selectable) return;
   if (event.key === 'Enter' || event.key === ' ') {
     event.preventDefault();
     toggleSelection();
@@ -49,18 +52,18 @@ const styles = computed(() => {
 
 <template>
   <v-card
-    class="h-100 cursor-pointer"
-    :class="{ 'character-card--selected': selected }"
+    class="h-100"
+    :class="{ 'cursor-pointer': selectable, 'character-card--selected': selectable && selected }"
     :style="styles"
-    role="checkbox"
-    :aria-checked="selected"
-    :aria-label="`${character.name}, ${selected ? 'selected' : 'not selected'}`"
-    tabindex="0"
+    :role="selectable ? 'checkbox' : undefined"
+    :aria-checked="selectable ? selected : undefined"
+    :aria-label="selectable ? `${character.name}, ${selected ? 'selected' : 'not selected'}` : undefined"
+    :tabindex="selectable ? 0 : undefined"
     @click="toggleSelection"
     @keydown="handleKeydown"
   >
     <v-icon
-      v-if="selected"
+      v-if="selectable && selected"
       class="selected-icon"
       icon="mdi-check-circle"
       color="primary"
