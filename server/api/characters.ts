@@ -14,6 +14,7 @@ export default defineEventHandler(async (event) => {
   const { data, error } = await supabase
     .from('character')
     .select('id,name,alter_ego,species,team_affiliations,abilities,alignment,source_url')
+    .order('name')
 
   if (error) {
     throw createError({
