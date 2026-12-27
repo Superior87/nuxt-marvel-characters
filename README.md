@@ -72,6 +72,15 @@ yarn preview
 bun run preview
 ```
 
+## Supabase config
+
+Supabase configuration uses `.env` file in the project root.
+It requires two variables:
+```bash
+SUPABASE_URL=https://fake.supabase.co
+SUPABASE_PUBLISHABLE_KEY=sb_publishable_fake
+```
+
 ## Character database
 
 The PostgreSQL import script creates a `character` table matching `ICharacter` in `shared/types/character.ts` and imports the data from `app/assets/marvel_150_characters.json`. With PostgreSQL running and the target database already created, run it from the project root using `psql`:

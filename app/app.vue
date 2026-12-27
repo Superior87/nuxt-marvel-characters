@@ -21,15 +21,9 @@
         />
 
         <v-list-item
-          title="Products"
-          prepend-icon="mdi-cube-outline"
-          @click="navigateTo('/products')"
-        />
-
-        <v-list-item
-          title="Contact"
-          prepend-icon="mdi-email"
-          @click="navigateTo('/contact')"
+          title="Server side"
+          prepend-icon="mdi-bullseye-arrow"
+          @click="navigateTo('/server-side-characters')"
         />
       </v-list>
     </v-navigation-drawer>

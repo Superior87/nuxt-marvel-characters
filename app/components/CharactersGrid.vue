@@ -8,7 +8,7 @@ const {
   data: marvelCharacters,
   error: charactersError,
   pending: isLoadingCharacters,
-} = await useFetch('/api/characters', {
+} = await useFetch('/api/predefined/characters', {
   retry: retryLimit,
   retryDelay: ({ options }) => initialRetryDelay * 2 ** (retryLimit - Number(options.retry)),
   timeout: 5000,
