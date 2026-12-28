@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { debounce } from "lodash";
+import debounce from "lodash/debounce.js";
 
 const retryLimit = 3;
 const initialRetryDelay = 1000;

@@ -1,3 +1,5 @@
+import { characterQuerySchema, filterCharacters, parseFiltersParam } from '../utils/characters'
+
 export default defineEventHandler(async (event) => {
   const validatedQuery = characterQuerySchema.safeParse(getQuery(event))
 
@@ -9,7 +11,8 @@ export default defineEventHandler(async (event) => {
     })
   }
 
-  const { q } = validatedQuery.data
+  const { q, filters } = validatedQuery.data
+  const parsedFilters = parseFiltersParam(filters)
   const supabase = createSupabaseClient(event)
   const { data, error } = await supabase
     .from('character')
@@ -32,5 +35,5 @@ export default defineEventHandler(async (event) => {
     })
   }
 
-  return filterCharacters(validatedResult.data, q)
+  return filterCharacters(validatedResult.data, q, parsedFilters)
 })

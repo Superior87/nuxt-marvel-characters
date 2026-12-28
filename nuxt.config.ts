@@ -4,6 +4,7 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   css: ['~/assets/css/vuetify-theme.css'],
   runtimeConfig: {
+    googleGenerativeAiApiKey: process.env.GOOGLE_GENERATIVE_AI_API_KEY,
     public: {
       supabaseUrl: process.env.SUPABASE_URL,
       supabasePublishableKey: process.env.SUPABASE_PUBLISHABLE_KEY
