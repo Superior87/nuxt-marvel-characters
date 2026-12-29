@@ -1,8 +1,6 @@
 <template>
   <v-container class="fill-height d-flex flex-column text-center">
-    <v-icon icon="mdi-home" size="64" class="align-self-center"/>
-
-    <div class="mt-3">My Application's Home Page</div>
+    <div class="text-h5">Predefined file based characters</div>
 
     <CharactersGrid class="mt-3" />
   </v-container>

@@ -1,27 +1,26 @@
-import assert from 'node:assert/strict'
-import { describe, it } from 'node:test'
+import { describe, expect, it } from 'vitest'
 import { createSearchRequestGuard, shouldUseAiSearch } from './character-search.ts'
 
 describe('shouldUseAiSearch', () => {
   it('keeps short and multiword character names on ordinary search', () => {
-    assert.equal(shouldUseAiSearch('Spider-Man'), false)
-    assert.equal(shouldUseAiSearch('Captain Marvel'), false)
-    assert.equal(shouldUseAiSearch('Human Torch'), false)
-    assert.equal(shouldUseAiSearch('Bruce Banner'), false)
+    expect(shouldUseAiSearch('Spider-Man')).toBe(false)
+    expect(shouldUseAiSearch('Captain Marvel')).toBe(false)
+    expect(shouldUseAiSearch('Human Torch')).toBe(false)
+    expect(shouldUseAiSearch('Bruce Banner')).toBe(false)
   })
 
   it('routes conditions, multiple attributes, alignment, and similarity phrases to AI', () => {
-    assert.equal(shouldUseAiSearch('human superheroes who can fly'), true)
-    assert.equal(shouldUseAiSearch('Avengers members with flight'), true)
-    assert.equal(shouldUseAiSearch('human, flight, Avengers'), true)
-    assert.equal(shouldUseAiSearch('characters similar to Spider-Man'), true)
-    assert.equal(shouldUseAiSearch('heroes without flight'), true)
-    assert.equal(shouldUseAiSearch('stronger than Hulk'), true)
-    assert.equal(shouldUseAiSearch('Good'), true)
+    expect(shouldUseAiSearch('human superheroes who can fly')).toBe(true)
+    expect(shouldUseAiSearch('Avengers members with flight')).toBe(true)
+    expect(shouldUseAiSearch('human, flight, Avengers')).toBe(true)
+    expect(shouldUseAiSearch('characters similar to Spider-Man')).toBe(true)
+    expect(shouldUseAiSearch('heroes without flight')).toBe(true)
+    expect(shouldUseAiSearch('stronger than Hulk')).toBe(true)
+    expect(shouldUseAiSearch('Good')).toBe(true)
   })
 
   it('does not classify an empty search as AI', () => {
-    assert.equal(shouldUseAiSearch('  '), false)
+    expect(shouldUseAiSearch('  ')).toBe(false)
   })
 })
 
@@ -31,13 +30,13 @@ describe('createSearchRequestGuard', () => {
     const first = guard.start()
     const second = guard.start()
 
-    assert.equal(first.signal.aborted, true)
-    assert.equal(guard.isCurrent(first.generation), false)
-    assert.equal(guard.isCurrent(second.generation), true)
+    expect(first.signal.aborted).toBe(true)
+    expect(guard.isCurrent(first.generation)).toBe(false)
+    expect(guard.isCurrent(second.generation)).toBe(true)
 
     guard.invalidate()
 
-    assert.equal(second.signal.aborted, true)
-    assert.equal(guard.isCurrent(second.generation), false)
+    expect(second.signal.aborted).toBe(true)
+    expect(guard.isCurrent(second.generation)).toBe(false)
   })
 })

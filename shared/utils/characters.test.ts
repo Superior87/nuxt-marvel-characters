@@ -1,5 +1,4 @@
-import assert from 'node:assert/strict'
-import { describe, it } from 'node:test'
+import { describe, expect, it } from 'vitest'
 import type { ICharacter } from '#shared/types/character'
 import type { CharacterFilters } from '#shared/types/character-filters'
 import { filterCharactersByFilters, matchesCharacterFilters, matchesSearchPhrase } from './characters.ts'
@@ -40,16 +39,16 @@ describe('matchesCharacterFilters', () => {
       teamAffiliations: ['avengers']
     })
 
-    assert.equal(matchesCharacterFilters(character, filters), true)
-    assert.deepEqual(filterCharactersByFilters([character, createCharacter({ id: 'other', abilities: ['Telepathy'] })], filters), [character])
+    expect(matchesCharacterFilters(character, filters)).toBe(true)
+    expect(filterCharactersByFilters([character, createCharacter({ id: 'other', abilities: ['Telepathy'] })], filters)).toEqual([character])
   })
 
   it('requires every flattened criterion for all and any one criterion for any', () => {
     const character = createCharacter({ abilities: ['Telepathy'] })
     const filters = createFilters({ abilities: ['Flight', 'Telepathy'] })
 
-    assert.equal(matchesCharacterFilters(character, filters), false)
-    assert.equal(matchesCharacterFilters(character, { ...filters, match: 'any' }), true)
+    expect(matchesCharacterFilters(character, filters)).toBe(false)
+    expect(matchesCharacterFilters(character, { ...filters, match: 'any' })).toBe(true)
   })
 
   it('matches broad Good and Evil categories and treats standalone Neutral separately', () => {
@@ -60,17 +59,17 @@ describe('matchesCharacterFilters', () => {
     ]
     const characters = alignments.map((alignment, index) => createCharacter({ id: String(index), alignment }))
 
-    assert.deepEqual(filterCharactersByFilters(characters, createFilters({ alignment: 'Good' })).map(({ alignment }) => alignment), ['Lawful Good', 'Neutral Good', 'Chaotic Good'])
-    assert.deepEqual(filterCharactersByFilters(characters, createFilters({ alignment: 'Evil' })).map(({ alignment }) => alignment), ['Lawful Evil', 'Neutral Evil', 'Chaotic Evil'])
-    assert.deepEqual(filterCharactersByFilters(characters, createFilters({ alignment: 'Neutral' })).map(({ alignment }) => alignment), ['Neutral'])
-    assert.deepEqual(filterCharactersByFilters(characters, createFilters({ alignment: 'Chaotic Good' })).map(({ alignment }) => alignment), ['Chaotic Good'])
+    expect(filterCharactersByFilters(characters, createFilters({ alignment: 'Good' })).map(({ alignment }) => alignment)).toEqual(['Lawful Good', 'Neutral Good', 'Chaotic Good'])
+    expect(filterCharactersByFilters(characters, createFilters({ alignment: 'Evil' })).map(({ alignment }) => alignment)).toEqual(['Lawful Evil', 'Neutral Evil', 'Chaotic Evil'])
+    expect(filterCharactersByFilters(characters, createFilters({ alignment: 'Neutral' })).map(({ alignment }) => alignment)).toEqual(['Neutral'])
+    expect(filterCharactersByFilters(characters, createFilters({ alignment: 'Chaotic Good' })).map(({ alignment }) => alignment)).toEqual(['Chaotic Good'])
   })
 
   it('does not match empty criteria or blank values', () => {
     const character = createCharacter()
 
-    assert.equal(matchesCharacterFilters(character, createFilters()), false)
-    assert.equal(matchesCharacterFilters(character, createFilters({ name: '  ', abilities: [''] })), false)
+    expect(matchesCharacterFilters(character, createFilters())).toBe(false)
+    expect(matchesCharacterFilters(character, createFilters({ name: '  ', abilities: [''] }))).toBe(false)
   })
 })
 
@@ -78,8 +77,8 @@ describe('matchesSearchPhrase', () => {
   it('preserves ordinary substring searches across character fields and array entries', () => {
     const character = createCharacter()
 
-    assert.equal(matchesSearchPhrase(character, 'captain mar'), true)
-    assert.equal(matchesSearchPhrase(character, 'energy absor'), true)
-    assert.equal(matchesSearchPhrase(character, 'not a character field'), false)
+    expect(matchesSearchPhrase(character, 'captain mar')).toBe(true)
+    expect(matchesSearchPhrase(character, 'energy absor')).toBe(true)
+    expect(matchesSearchPhrase(character, 'not a character field')).toBe(false)
   })
 })

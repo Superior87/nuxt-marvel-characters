@@ -1,5 +1,4 @@
-import assert from 'node:assert/strict'
-import { describe, it } from 'node:test'
+import { describe, expect, it } from 'vitest'
 import {
   buildCharacterInterpretation,
   characterInterpretRequestSchema,
@@ -37,16 +36,16 @@ function createCharacter(overrides: Partial<ICharacter> = {}): ICharacter {
 
 describe('character interpretation request validation', () => {
   it('trims nonempty queries within the 200-character limit', () => {
-    assert.deepEqual(characterInterpretRequestSchema.parse({ query: '  human heroes  ' }), { query: 'human heroes' })
-    assert.equal(characterInterpretRequestSchema.safeParse({ query: ' '.repeat(201) }).success, false)
-    assert.equal(characterInterpretRequestSchema.safeParse({ query: '' }).success, false)
-    assert.equal(characterInterpretRequestSchema.safeParse({ query: 'valid', extra: true }).success, false)
+    expect(characterInterpretRequestSchema.parse({ query: '  human heroes  ' })).toEqual({ query: 'human heroes' })
+    expect(characterInterpretRequestSchema.safeParse({ query: ' '.repeat(201) }).success).toBe(false)
+    expect(characterInterpretRequestSchema.safeParse({ query: '' }).success).toBe(false)
+    expect(characterInterpretRequestSchema.safeParse({ query: 'valid', extra: true }).success).toBe(false)
   })
 
   it('bounds parser output and rejects invalid structures', () => {
-    assert.deepEqual(characterInterpretationSchema.parse(parsedQuery), parsedQuery)
-    assert.equal(characterInterpretationSchema.safeParse({ ...parsedQuery, unexpected: true }).success, false)
-    assert.equal(characterInterpretationSchema.safeParse({ filters: { ...filters, abilities: Array(9).fill('Flight') }, unsupported: [] }).success, false)
+    expect(characterInterpretationSchema.parse(parsedQuery)).toEqual(parsedQuery)
+    expect(characterInterpretationSchema.safeParse({ ...parsedQuery, unexpected: true }).success).toBe(false)
+    expect(characterInterpretationSchema.safeParse({ filters: { ...filters, abilities: Array(9).fill('Flight') }, unsupported: [] }).success).toBe(false)
   })
 })
 
@@ -58,14 +57,14 @@ describe('parseQuery', () => {
       return parsedQuery
     })
 
-    assert.equal(receivedQuery, 'Show human heroes who can fly')
-    assert.deepEqual(result, parsedQuery)
+    expect(receivedQuery).toBe('Show human heroes who can fly')
+    expect(result).toEqual(parsedQuery)
   })
 
   it('propagates provider failures for safe handling at the endpoint boundary', async () => {
-    await assert.rejects(parseQuery('human heroes', 'test-key', async () => {
+    await expect(parseQuery('human heroes', 'test-key', async () => {
       throw new Error('provider detail')
-    }), /provider detail/)
+    })).rejects.toThrow('provider detail')
   })
 })
 
@@ -77,8 +76,8 @@ describe('buildCharacterInterpretation', () => {
       return [createCharacter(), createCharacter({ id: 'hero-2', abilities: ['Telepathy'] })]
     })
 
-    assert.equal(loadCount, 1)
-    assert.deepEqual(result.characters.map(({ id }) => id), ['hero-1'])
+    expect(loadCount).toBe(1)
+    expect(result.characters.map(({ id }) => id)).toEqual(['hero-1'])
   })
 
   it('does not load or present partial results for unsupported or empty filters', async () => {
@@ -94,14 +93,14 @@ describe('buildCharacterInterpretation', () => {
       unsupported: []
     }, loadCharacters)
 
-    assert.deepEqual(unsupported.characters, [])
-    assert.deepEqual(empty.characters, [])
-    assert.equal(loadCount, 0)
+    expect(unsupported.characters).toEqual([])
+    expect(empty.characters).toEqual([])
+    expect(loadCount).toBe(0)
   })
 
   it('propagates character database failures without exposing partial results', async () => {
-    await assert.rejects(buildCharacterInterpretation(parsedQuery, async () => {
+    await expect(buildCharacterInterpretation(parsedQuery, async () => {
       throw new Error('database detail')
-    }), /database detail/)
+    })).rejects.toThrow('database detail')
   })
 })

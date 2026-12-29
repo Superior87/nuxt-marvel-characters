@@ -72,6 +72,14 @@ yarn preview
 bun run preview
 ```
 
+## Tests
+
+Run the unit tests once with Vitest in Nuxt's runtime environment:
+
+```bash
+npm test
+```
+
 ## Supabase config
 
 Supabase configuration uses `.env` file in the project root.
