@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import type { AlignmentType, ICharacter } from '#shared/types/character'
-import { matchesSearchPhrase } from '#shared/utils/characters'
+import { characterFiltersSchema, hasActiveCharacterFilters, type ICharacterFilters } from '#shared/types/character-filters'
+import { matchesCharacterFilters, matchesSearchPhrase } from '#shared/utils/characters'
 
 const alignmentValues = [
   'Lawful Good',
@@ -15,7 +16,8 @@ const alignmentValues = [
 ] as const satisfies readonly AlignmentType[]
 
 export const characterQuerySchema = z.object({
-  q: z.string().trim().max(200).optional().default('')
+  q: z.string().trim().max(200).optional().default(''),
+  filters: z.string().optional()
 })
 
 export const characterSchema: z.ZodType<ICharacter> = z.object({
@@ -55,7 +57,22 @@ export function toCharacter(row: CharacterRow): ICharacter {
   }
 }
 
-export function filterCharacters(characters: ICharacter[], query: string) {
+export function parseFiltersParam(raw: string | undefined): ICharacterFilters | undefined {
+  if (!raw) return undefined
+
+  try {
+    const parsed = characterFiltersSchema.safeParse(JSON.parse(raw))
+    return parsed.success ? parsed.data : undefined
+  } catch {
+    return undefined
+  }
+}
+
+export function filterCharacters(characters: ICharacter[], query: string, filters?: ICharacterFilters) {
+  if (filters && hasActiveCharacterFilters(filters)) {
+    return characters.filter((character) => matchesCharacterFilters(character, filters))
+  }
+
   if (!query) return characters
 
   return characters.filter((character) => matchesSearchPhrase(character, query))
