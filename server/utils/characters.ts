@@ -1,6 +1,8 @@
 import { z } from 'zod'
+import type { H3Event } from 'h3'
 import type { AlignmentType, ICharacter } from '#shared/types/character'
 import { matchesSearchPhrase } from '#shared/utils/characters'
+import { createSupabaseClient } from './supabase'
 
 const alignmentValues = [
   'Lawful Good',
@@ -53,6 +55,32 @@ export function toCharacter(row: CharacterRow): ICharacter {
     alignment: row.alignment,
     sourceUrl: row.source_url ?? undefined
   }
+}
+
+export async function loadCharacters(event: H3Event) {
+  const supabase = createSupabaseClient(event)
+  const { data, error } = await supabase
+    .from('character')
+    .select('id,name,alter_ego,species,team_affiliations,abilities,alignment,source_url')
+    .order('name')
+
+  if (error) {
+    throw createError({
+      statusCode: 502,
+      statusMessage: 'Failed to load characters'
+    })
+  }
+
+  const validatedResult = charactersSchema.safeParse((data ?? []).map(toCharacter))
+
+  if (!validatedResult.success) {
+    throw createError({
+      statusCode: 500,
+      statusMessage: 'Invalid character data'
+    })
+  }
+
+  return validatedResult.data
 }
 
 export function filterCharacters(characters: ICharacter[], query: string) {

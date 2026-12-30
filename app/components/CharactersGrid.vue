@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { debounce } from "lodash";
+import lodash from "lodash";
 
 const retryLimit = 3;
 const initialRetryDelay = 1000;
@@ -23,7 +23,7 @@ const currentPage = ref(parsePage(route.query.page));
 const selectedCharacterIds = ref(new Set<ICharacter['id']>());
 const selectedCharactersCount = computed(() => selectedCharacterIds.value.size);
 
-const updateDebouncedSearchPhrase = debounce((value: string) => {
+const updateDebouncedSearchPhrase = lodash.debounce((value: string) => {
   debouncedSearchPhrase.value = value;
   currentPage.value = 1;
   void updateUrl({ page: 1, search: value }, 'replace');
